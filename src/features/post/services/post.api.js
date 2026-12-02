@@ -16,17 +16,17 @@ export async function createPost(imageFile, caption) {
   formData.append("chacha", imageFile);
   formData.append("caption", caption);
 
-  const response = await api.post("/api/posts", formData);
+  const response = await api.post("/api/post", formData);
 
   return response.data;
 }
 
 export async function likePost(postId) {
-  const response = await api.post("/api/posts/like/" + postId);
+  const response = await api.post("/api/post/like/" + postId);
   return response.data;
 }
 
 export async function unLikePost(postId) {
-  const response = await api.post("/api/posts/unlike/" + postId);
+  const response = await api.post("/api/post/unlike/" + postId);
   return response.data;
 }
