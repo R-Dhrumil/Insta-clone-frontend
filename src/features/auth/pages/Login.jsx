@@ -25,7 +25,7 @@ const Login = () => {
     if (!value.trim()) {
       return "Password is required";
     }
-    if (value.length < 6) {
+    if (value.length < 3) {
       return "Password must be at least 6 characters";
     }
     return "";

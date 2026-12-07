@@ -33,6 +33,13 @@ export async function likePost(postId) {
 }
 
 export async function unLikePost(postId) {
+
+  try {
   const response = await api.post("/api/post/unlike/" + postId);
   return response.data;
+  }
+  catch (error) {
+    console.error("Error unliking post:", error);
+    throw error;
+  }
 }

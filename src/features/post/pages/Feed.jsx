@@ -27,13 +27,13 @@ const Feed = () => {
       <div className="feed">
         <div className="posts">
           {feed.map((post) => {
-            const postId = post._id
             return (
               <Post
+                key={post._id}
                 user={post.user}
                 post={post}
                 loading={loading}
-                handleLike={handleLike(postId)}
+                handleLike={handleLike}
                 handleUnLike={handleUnLike}
               />
             );

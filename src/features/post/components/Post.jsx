@@ -12,12 +12,15 @@ const Post = ({ user, post, loading, handleLike, handleUnLike }) => {
       <img src={post.imgUrl} alt="" />
       <div className="icons">
         <div className="left">
-          <button>
+          <button
+            type="button"
+            aria-label={post.isLiked ? "Unlike post" : "Like post"}
+            onClick={() => {
+              post.isLiked ? handleUnLike(post._id) : handleLike(post._id);
+            }}
+          >
             <svg
-              className={post.isLiked ? "like" : ""}
-              onClick={() => {
-                post.isLiked ? handleUnLike(post._id) : handleLike(post._id);
-              }}
+              className={post.isLiked ? "like" : "not-liked"}
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
               fill="currentColor"
