@@ -22,8 +22,14 @@ export async function createPost(imageFile, caption) {
 }
 
 export async function likePost(postId) {
+  try {
   const response = await api.post("/api/post/like/" + postId);
   return response.data;
+  }
+  catch (error) {
+    console.error("Error liking post:", error);
+    throw error;
+  } 
 }
 
 export async function unLikePost(postId) {
